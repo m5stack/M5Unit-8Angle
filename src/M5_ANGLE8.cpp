@@ -45,7 +45,7 @@ bool M5_ANGLE8::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     if (_wire == nullptr) return false;
     _wire->beginTransmission(addr);
     _wire->write(reg);
-    if (_wire->endTransmission(false) != 0) return false;
+    if (_wire->endTransmission(true) != 0) return false;
     if (_wire->requestFrom(addr, length) != length) return false;
     for (uint8_t i = 0; i < length; i++) {
         buffer[i] = _wire->read();
